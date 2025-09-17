@@ -1,11 +1,16 @@
 package com.splitsync.authservice.services;
 
+import com.splitsync.authservice.dto.UserRequestDTO;
+import com.splitsync.authservice.dto.UserResponseDTO;
+import com.splitsync.authservice.mapper.UserMapper;
 import com.splitsync.authservice.models.User;
 import com.splitsync.authservice.repositories.UserRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 import java.util.UUID;
 
+@Service
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
@@ -14,13 +19,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User register(String firstName, String lastName, String email, String rawPassword) {
+    public UserResponseDTO register(UserRequestDTO userRequestDTO) {
         User user = new User();
-        user.setFirstName(firstName);
-        user.setLastName(lastName);
-        user.setEmail(email);
-        user.setPassword(rawPassword);
-        return userRepository.save(user);
+        user = UserMapper.toEntity(userRequestDTO);
+        this.userRepository.save(user);
+        return UserMapper.toResponse(user);
     }
 
     @Override

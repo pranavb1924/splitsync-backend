@@ -1,15 +1,12 @@
 package com.splitsync.authservice.models;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 
 import java.util.UUID;
 
-@Entity
+@Entity(name = "UserTable")
 public class User {
 
     public User(UUID userId, String password, String email, String lastName, String firstName) {
